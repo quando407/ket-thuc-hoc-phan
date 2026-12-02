@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trang mô phỏng dịch vụ Eximbank và Rái cá Vững Tâm cho học phần Quản trị khủng hoảng.">
+  <meta name="theme-color" content="#07334d">
+  <title>Vững Tâm · Demo dịch vụ Eximbank</title>
+  <link rel="stylesheet" href="./home.css">
+  <link rel="stylesheet" href="./widget.css">
+</head>
+<body>
+  <header class="masthead" id="trang-chu">
+    <p class="demo-label">Đây là chatbot tạo ra cho bài kết thúc học phần.</p>
+    <div class="header-shell">
+      <div class="header-utility">
+        <div class="utility-links">
+          <a href="https://eximbank.com.vn/nha-dau-tu">Nhà đầu tư</a>
+          <a href="https://eximbank.com.vn/ve-eximbank">Về Eximbank</a>
+        </div>
+        <div class="utility-links">
+          <a href="https://eximbank.com.vn/thanhlytaisaneib">Thanh lý tài sản</a>
+          <a href="#ho-tro">Hỗ trợ trực tuyến</a>
+          <a href="https://eximbank.com.vn/bang-ty-gia">Tỷ giá</a>
+          <a href="https://eximbank.com.vn/lai-suat-tiet-kiem">Lãi suất</a>
+        </div>
+      </div>
+      <div class="header-main">
+        <a class="site-logo" href="#trang-chu" aria-label="Eximbank · Về đầu trang">
+          <img src="./assets/eximbank.svg" width="210" height="44" alt="Eximbank">
+        </a>
+        <nav aria-label="Điều hướng chính">
+          <a href="#dich-vu">Khách hàng cá nhân</a>
+          <a href="https://eximbank.com.vn/doanh-nghiep-quan-ly-dong-tien">Khách hàng doanh nghiệp</a>
+          <a href="#ngan-hang-so">Ngân hàng số</a>
+        </nav>
+        <div class="header-actions">
+          <a class="header-search" href="https://eximbank.com.vn/search" aria-label="Tìm kiếm trên website Eximbank"></a>
+          <a class="official-access" href="https://edigi.eximbank.com.vn/" target="_blank" rel="noopener noreferrer" aria-label="Đăng nhập trên trang Eximbank EDigi chính thức">Đăng nhập <span aria-hidden="true">⌄</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <fieldset class="banner-deck">
+      <legend class="sr">Banner Eximbank</legend>
+      <input class="home-radio" type="radio" name="banner" id="banner-one" checked>
+      <input class="home-radio" type="radio" name="banner" id="banner-two">
+      <input class="home-radio" type="radio" name="banner" id="banner-three">
+      <div class="banner-slides">
+        <section class="banner-slide banner-primary" aria-label="Giới thiệu dịch vụ">
+          <img class="banner-image" src="./assets/vung-tam-home.webp" width="1200" height="900" alt="Một phụ nữ Việt Nam dùng điện thoại cạnh cửa sổ trong sảnh ngân hàng" fetchpriority="high">
+          <div class="home-wrap banner-content">
+            <h2>Eximbank</h2>
+            <p>Giải pháp tài chính đồng hành cùng bạn</p>
+            <a href="#dich-vu">Khám phá dịch vụ <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+        <section class="banner-slide banner-digital" aria-label="Ngân hàng số">
+          <div class="home-wrap banner-content">
+            <h2>Eximbank EDigi</h2>
+            <p>Ngân hàng trong tầm tay</p>
+            <a href="#ngan-hang-so">Tìm hiểu EDigi <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+        <section class="banner-slide banner-support" aria-label="Hỗ trợ giao dịch">
+          <div class="home-wrap banner-content">
+            <h2>Rái cá Vững Tâm</h2>
+            <p>Tra cứu dịch vụ, chính sách và cách xử lý khi có sự cố giao dịch</p>
+            <button type="button" data-chat-open>Hỏi Vững Tâm <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+      </div>
+      <div class="banner-controls">
+        <label for="banner-one"><span class="sr">Giới thiệu dịch vụ</span></label>
+        <label for="banner-two"><span class="sr">Ngân hàng số</span></label>
+        <label for="banner-three"><span class="sr">Hỗ trợ giao dịch</span></label>
+      </div>
+    </fieldset>
+
+    <section class="home-wrap services" id="dich-vu" aria-labelledby="services-title">
+      <h1 id="services-title">Giải pháp tài chính<br>dành riêng cho bạn</h1>
+      <fieldset class="service-tabs">
+        <legend class="sr">Chọn nhóm khách hàng</legend>
+        <input class="home-radio" type="radio" name="segment" id="personal" checked>
+        <input class="home-radio" type="radio" name="segment" id="business">
+        <input class="home-radio" type="radio" name="segment" id="priority">
+        <div class="segment-controls">
+          <label for="personal">Khách hàng cá nhân</label>
+          <label for="business">Khách hàng doanh nghiệp</label>
+          <label for="priority">Khách hàng ưu tiên</label>
+        </div>
+        <div class="segment-panels">
+          <div class="segment-panel" id="personal-services">
+            <div class="quick-title">TÔI MUỐN</div>
+            <div class="shortcuts">
+              <a class="shortcut" href="https://eximbank.com.vn/ca-nhan-vay-tien/cho-vay-bat-dong-san">
+                <span class="shortcut-icon" aria-hidden="true">⌂</span>
+                <span>Mua ngôi nhà đầu tiên</span>
+              </a>
+              <a class="shortcut" href="https://eximbank.com.vn/ca-nhan-chuyen-nhan-tien">
+                <span class="shortcut-icon" aria-hidden="true">⇄</span>
+                <span>Chuyển tiền</span>
+              </a>
+              <a class="shortcut" href="https://eximbank.com.vn/ca-nhan-vay-tien">
+                <span class="shortcut-icon" aria-hidden="true">₫</span>
+                <span>Cho vay</span>
+              </a>
+              <a class="shortcut" href="https://eximbank.com.vn/ca-nhan-the/the-landing-page">
+                <span class="shortcut-icon" aria-hidden="true">▤</span>
+                <span>Thẻ</span>
+              </a>
+              <a class="shortcut" href="https://eximbank.com.vn/ca-nhan-chuyen-nhan-tien">
+                <span class="shortcut-icon" aria-hidden="true">↔</span>
+                <span>Chuyển tiền quốc tế</span>
+              </a>
+            </div>
+          </div>
+          <div class="segment-panel" id="business-services">
+            <div class="quick-title">TÔI MUỐN</div>
+            <div class="shortcuts">
+              <a class="shortcut" href="https://eximbank.com.vn/doanh-nghiep-quan-ly-dong-tien"><span>Quản lý dòng tiền</span></a>
+              <a class="shortcut" href="https://eximbank.com.vn/doanh-nghiep-tai-tro-thuong-mai"><span>Tài trợ thương mại</span></a>
+              <a class="shortcut" href="https://eximbank.com.vn/doanh-nghiep-quan-ly-dong-tien/tai-khoan-so-dep-doanh-nghiep"><span>Tài khoản doanh nghiệp</span></a>
+            </div>
+          </div>
+          <div class="segment-panel" id="priority-services">
+            <div class="quick-title">TÔI MUỐN</div>
+            <div class="shortcuts">
+              <a class="shortcut" href="https://eximbank.com.vn/ca-nhan-loyalty/loyalty"><span>Eximbank Loyalty</span></a>
+              <a class="shortcut" href="https://eximbank.com.vn/ho-tro"><span>Kênh hỗ trợ</span></a>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+      <div class="products">
+        <div class="products-intro">
+          <h2>Sản phẩm nổi bật</h2>
+          <a class="official-access" href="https://eximbank.com.vn/ca-nhan-tien-gui">Tất cả sản phẩm <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="products-links">
+          <a href="https://eximbank.com.vn/ca-nhan-tien-gui">Tiết kiệm có kỳ hạn <span aria-hidden="true">↗</span></a>
+          <a href="https://eximbank.com.vn/ca-nhan-tai-khoan/tien-gui-thanh-toan">Mở tài khoản <span aria-hidden="true">↗</span></a>
+          <a href="https://eximbank.com.vn/ca-nhan-the/the-landing-page">Thẻ tín dụng <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="home-wrap assistance" aria-label="Ngân hàng số và hỗ trợ giao dịch">
+      <article class="assistance-card digital-card" id="ngan-hang-so">
+        <h2>Ngân hàng trong tầm tay cùng Eximbank EDigi</h2>
+        <p>Tìm hiểu cách chuyển tiền, quản lý thẻ và dùng các tiện ích trên ứng dụng.</p>
+        <a class="official-access" href="https://eximbank.com.vn/eximbank-edigi">Tìm hiểu EDigi <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="assistance-card support-card" id="ho-tro">
+        <h2>Hỗ trợ giao dịch</h2>
+        <p>Thử tình huống mô phỏng với Rái cá Vững Tâm để biết cách gửi và theo dõi yêu cầu tra soát.</p>
+        <button class="official-access" type="button" data-chat-open data-topic="simulate">Thử tra soát mô phỏng <span aria-hidden="true">↗</span></button>
+      </article>
+    </section>
+  </main>
+  <footer class="home-footer">
+    <div class="home-wrap footer-inner">
+      <p><strong>Vững Tâm</strong></p>
+      <div class="footer-actions">
+        <button id="show-sources" type="button">Nguồn tra cứu</button>
+        <a href="https://eximbank.com.vn/" target="_blank" rel="noopener noreferrer">Trang Eximbank chính thức <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="chat-launcher" id="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-widget" aria-haspopup="dialog">
+    <span class="chat-launcher-avatar" aria-hidden="true"><img src="./assets/vung-tam-mascot.webp" alt="" width="44" height="44"></span>
+    <span>Rái cá Vững Tâm</span>
+  </button>
+  <section class="chat" id="chat-widget" role="dialog" aria-labelledby="chat-title" hidden>
+    <div class="chat-head">
+      <div class="bot-ident">
+        <span class="avatar" aria-hidden="true"><img src="./assets/vung-tam-mascot.webp" width="36" height="36" alt=""></span>
+        <div><h2 id="chat-title">Rái cá Vững Tâm</h2><p id="ai-state" role="status">Gemini qua Puter · Đang tải</p></div>
+      </div>
+      <div class="chat-actions">
+        <button type="button" class="outline" id="enable-ai">Bật AI</button>
+        <button type="button" class="outline" id="reset">Làm lại</button>
+        <button type="button" id="chat-close" aria-label="Thu gọn khung chat">×</button>
+      </div>
+    </div>
+    <div class="chat-feed" id="feed" role="log" aria-label="Cuộc trò chuyện" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
+    <div class="composer-area">
+      <form class="composer" id="ask">
+        <label class="sr" for="question">Câu hỏi về Eximbank</label>
+        <input id="question" name="question" placeholder="Ví dụ: Mở thẻ tín dụng cần giấy tờ gì?" aria-describedby="chat-note" autocomplete="off" maxlength="500" required>
+        <button class="send" type="submit">Gửi</button>
+      </form>
+      <p class="note" id="chat-note">Rái cá có thể mắc sai lầm. Vui lòng kiểm tra lại các thông tin quan trọng. Tuyệt đối không cung cấp OTP hay mật khẩu.</p>
+    </div>
+  </section>
+  <dialog id="source-dialog" aria-labelledby="source-title">
+    <h2 id="source-title">Nguồn tra cứu</h2>
+    <ul id="source-list"></ul>
+    <form method="dialog"><button class="outline" type="submit">Đóng</button></form>
+  </dialog>
+  <script id="ai-sdk" src="https://js.puter.com/v2/" async></script>
+  <script src="./eximbank-knowledge.js" defer></script>
+  <script src="./eximbank-search.js" defer></script>
+  <script src="./chat.js" defer></script>
+  <script src="./widget.js" defer></script>
+</body>
+</html>
