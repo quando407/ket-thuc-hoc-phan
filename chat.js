@@ -85,16 +85,12 @@ const simulation = {
 const feed = document.querySelector("#feed");
 const input = document.querySelector("#question");
 const composer = document.querySelector("#ask");
-const stateLabel = document.querySelector("#ai-state");
-const connectButton = document.querySelector("#enable-ai");
-const library = document.querySelector("#ai-sdk");
 const sourcesDialog = document.querySelector("#source-dialog");
 const sourceList = document.querySelector("#source-list");
 const botAvatar = document.querySelector(".bot-ident .avatar");
 const history = [];
-let pendingQuestion = "";
 let busy = false;
-let connecting = false;
+let reconnectNeeded = false;
 let demoCaseExists = false;
 let session = 0;
 
@@ -159,7 +155,6 @@ function reveal(item) {
 function reset() {
   session++;
   history.length = 0;
-  pendingQuestion = "";
   demoCaseExists = false;
   input.value = "";
   feed.replaceChildren();
@@ -169,21 +164,6 @@ function reset() {
     next: ["openCard", "saving", "edigi"]
   });
   feed.scrollTop = 0;
-  updateState();
-}
-
-function ready() {
-  return Boolean(window.puter?.auth.isSignedIn());
-}
-
-function updateState() {
-  const connected = ready();
-  connectButton.hidden = connected;
-  connectButton.disabled = connecting || !window.puter;
-  connectButton.textContent = connecting ? "Đang kết nối…" : "Bật AI";
-  stateLabel.textContent = connected
-    ? "Gemini qua Puter · Đã kết nối"
-    : "Gemini qua Puter · Chưa kết nối";
 }
 
 function parseReply(raw, documents = []) {
@@ -247,37 +227,23 @@ function setBusy(value) {
   feed.setAttribute("aria-busy", String(value));
 }
 
-function connectionMessage(error) {
-  const code = error?.error?.code || error?.error || error?.code;
+function connectionMessage(code) {
   if (code === "popup_blocked" || code === "unsupported_origin") {
-    return "Hãy mở link demo bằng Chrome hoặc Safari, cho phép cửa sổ bật lên rồi bấm Bật AI.";
+    return "Hãy mở demo trong Chrome hoặc Safari, cho phép cửa sổ bật lên rồi bấm Gửi lại.";
   }
-  if (code === "auth_window_closed") {
-    return "Phiên kết nối chưa hoàn tất. Bạn có thể bấm Bật AI để thử lại.";
+  if (/auth_window_closed|auth_canceled|not_signed_in/i.test(code)) {
+    return "Kết nối chưa hoàn tất. Bấm Gửi để thử lại với câu hỏi đã nhập.";
   }
-  if (/quota|billing|credit|payment|usage|rate_limit/i.test(String(code))) {
-    return "Puter đang giới hạn lượt dùng AI. Hãy kiểm tra hạn mức của phiên Puter rồi thử lại.";
+  if (/insufficient_funds|subscription_required|quota|billing|credit|payment|usage/i.test(code)) {
+    return "Puter đã giới hạn mức sử dụng AI. Hãy kiểm tra hạn mức trong tài khoản Puter.";
   }
-  return "Phiên AI chưa phản hồi. Bạn có thể thử gửi lại hoặc mở demo bằng trình duyệt riêng.";
-}
-
-async function connect() {
-  if (connecting || !window.puter) return;
-  connecting = true;
-  updateState();
-  try {
-    await window.puter.auth.signIn({attempt_temp_user_creation: true});
-    if (!ready()) throw new Error("not_signed_in");
-    const question = pendingQuestion;
-    pendingQuestion = "";
-    if (question) await ask(question);
-    else reveal(render("assistant", {body:["AI đã kết nối. Bạn có thể gõ câu hỏi hoặc chọn một tình huống."]}));
-  } catch (error) {
-    reveal(render("assistant", {body:[connectionMessage(error)]}));
-  } finally {
-    connecting = false;
-    updateState();
+  if (/429|too_many_requests|rate_limit/i.test(code)) {
+    return "Puter đang giới hạn tốc độ gửi. Bạn thử lại sau ít phút nhé.";
   }
+  if (reconnectNeeded) {
+    return "Phiên AI cần kết nối lại. Bấm Gửi để tiếp tục với câu hỏi đã nhập.";
+  }
+  return "AI chưa phản hồi. Bạn có thể thử gửi lại câu hỏi.";
 }
 
 async function ask(question) {
@@ -287,24 +253,32 @@ async function ask(question) {
     reveal(render("assistant", {body:["Hãy bỏ số thẻ, mã xác thực hoặc thông tin cá nhân khỏi câu hỏi rồi gửi lại."], refs:["HO_TRO"]}));
     return;
   }
-  if (!ready()) {
-    pendingQuestion = question;
-    const message = window.puter
-      ? "Bấm Bật AI để kết nối với Puter và gửi câu hỏi này."
-      : "Chưa tải được kết nối AI. Thử mở bản online trong Chrome hoặc Safari.";
-    reveal(render("assistant", {body:[message]}));
-    if (!connectButton.disabled) connectButton.focus();
+  const puter = window.puter;
+  if (!puter) {
+    input.value = question;
+    reveal(render("assistant", {body:["Dịch vụ AI chưa tải được. Hãy tải lại trang nếu vẫn gặp lỗi."]}));
     return;
   }
 
   input.value = "";
-  pendingQuestion = "";
   const currentSession = session;
-  reveal(render("user", {body:[question]}));
-  const progress = render("assistant", {body:["Đang đối chiếu chính sách…"]});
   const message = {role:"user", content:question};
+  let progress;
+  let userTurn;
   setBusy(true);
   try {
+    if (reconnectNeeded || !puter.auth.isSignedIn()) {
+      progress = render("assistant", {body:["Đang kết nối để trả lời…"]});
+      reveal(progress);
+      await puter.auth.signIn({attempt_temp_user_creation: true});
+      if (currentSession !== session) return;
+      if (!puter.auth.isSignedIn()) throw new Error("not_signed_in");
+      reconnectNeeded = false;
+      progress.remove();
+    }
+    userTurn = render("user", {body:[question]});
+    reveal(userTurn);
+    progress = render("assistant", {body:["Đang đối chiếu chính sách…"]});
     const messages = [...history.slice(-10), message];
     let raw = "";
     let query = "";
@@ -347,12 +321,15 @@ async function ask(question) {
     reveal(render("assistant", result));
   } catch (error) {
     if (currentSession !== session) return;
-    progress.remove();
+    progress?.remove();
+    const code = String(error?.error?.code ?? error?.code ?? error?.error ?? error?.message ?? "");
+    reconnectNeeded ||= Number(error?.status ?? error?.statusCode) === 401
+      || /^(?:401|unauthorized|auth_required|not_authenticated|not_signed_in|invalid_token|token_expired)$/i.test(code);
+    if (reconnectNeeded) userTurn?.remove();
     input.value = question;
-    reveal(render("assistant", {body:[connectionMessage(error)], refs:["HO_TRO"]}));
+    reveal(render("assistant", {body:[connectionMessage(code)]}));
   } finally {
     setBusy(false);
-    updateState();
   }
 }
 
@@ -381,13 +358,8 @@ document.querySelectorAll("[data-topic]").forEach(button => {
   button.removeAttribute("aria-pressed");
   button.addEventListener("click", () => choose(button.dataset.topic));
 });
-connectButton.addEventListener("click", connect);
 document.querySelector("#reset").addEventListener("click", reset);
 document.querySelector("#show-sources").addEventListener("click", () => sourcesDialog.showModal());
-library.addEventListener("load", updateState);
-library.addEventListener("error", () => {
-  stateLabel.textContent = "Chưa tải được dịch vụ AI";
-});
 Object.keys(references).filter(id => id !== "TONG_DAI").forEach(id => {
   const entry = node("li", "");
   entry.append(sourceLink(references[id]));
