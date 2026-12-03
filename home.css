@@ -52,8 +52,19 @@ a { color: var(--blue); text-underline-offset: .18em; }
 .banner-primary::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(91deg, #043660 3%, #064879 32%, #06487900 68%); }
 .banner-image { position: absolute; z-index: -1; inset: 0 0 0 auto; display: block; width: 68%; height: 100%; object-fit: cover; object-position: center 43%; }
 .banner-digital { background: linear-gradient(117deg, #043060, #0884c2); }
-.banner-support { background: #005590 url("./assets/vung-tam-mascot.webp") no-repeat right 10% center / contain; }
-.banner-support::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #005590 15%, #005590 50%, #00559000 83%); }
+.banner-support { background: linear-gradient(110deg, #004c80 20%, #0877b6 100%); }
+.banner-support .banner-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: clamp(16px, 4vw, 58px);
+}
+.banner-mascot {
+  justify-self: center;
+  width: min(100%, 350px);
+  height: auto;
+  border-radius: clamp(12px, 3vw, 26px);
+}
 .banner-content { position: relative; padding-block: 42px 56px; }
 .banner-content h2 { max-width: 15ch; font-size: clamp(2.55rem, 6vw, 5.35rem); line-height: 1.04; letter-spacing: -.045em; font-weight: 760; }
 .banner-content p { max-width: 21ch; margin-top: 12px; font-size: clamp(1.08rem, 2.1vw, 1.8rem); line-height: 1.28; }
@@ -136,8 +147,8 @@ a { color: var(--blue); text-underline-offset: .18em; }
   .banner-slide { min-height: 360px; align-items: end; }
   .banner-image { width: 100%; object-position: center 37%; }
   .banner-primary::after { background: linear-gradient(0deg, #043660 3%, #064879e8 34%, #06487912 80%); }
-  .banner-support { background-size: 100% auto; background-position: center top; }
-  .banner-support::after { background: linear-gradient(0deg, #005590 0%, #005590e8 35%, #00559000 84%); }
+  .banner-support { min-height: 315px; align-items: center; }
+  .banner-support .banner-content { gap: 12px; }
   .banner-content { padding-block: 26px 54px; }
   .banner-content h2 { font-size: 2.45rem; }
   .banner-content p { margin-top: 6px; }

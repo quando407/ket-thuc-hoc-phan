@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Trang mô phỏng dịch vụ Eximbank và Rái cá Vững Tâm cho học phần Quản trị khủng hoảng.">
+  <meta name="description" content="Trang mô phỏng dịch vụ Eximbank và Mixe cho học phần Quản trị khủng hoảng.">
   <meta name="theme-color" content="#07334d">
   <meta name="vung-tam-api" content="https://vung-tam-ai.doanhquan40706.workers.dev/api/chat">
-  <title>Vững Tâm · Demo dịch vụ Eximbank</title>
-  <link rel="stylesheet" href="./home.css">
-  <link rel="stylesheet" href="./widget.css">
+  <title>Mixe · Demo dịch vụ Eximbank</title>
+  <link rel="stylesheet" href="./home.css?v=mixe">
+  <link rel="stylesheet" href="./widget.css?v=mixe">
 </head>
 <body>
   <header class="masthead" id="trang-chu">
@@ -66,9 +66,12 @@
         </section>
         <section class="banner-slide banner-support" aria-label="Hỗ trợ giao dịch">
           <div class="home-wrap banner-content">
-            <h2>Rái cá Vững Tâm</h2>
-            <p>Tra cứu dịch vụ, chính sách và cách xử lý khi có sự cố giao dịch</p>
-            <button type="button" data-chat-open>Hỏi Vững Tâm <span aria-hidden="true">→</span></button>
+            <div>
+              <h2>Mixe</h2>
+              <p>Tra cứu dịch vụ, chính sách và cách xử lý khi có sự cố giao dịch</p>
+              <button type="button" data-chat-open>Hỏi Mixe <span aria-hidden="true">→</span></button>
+            </div>
+            <img class="banner-mascot" src="./assets/mixe-mascot.jpg" width="640" height="658" alt="Mascot Mixe" decoding="async">
           </div>
         </section>
       </div>
@@ -154,14 +157,14 @@
       </article>
       <article class="assistance-card support-card" id="ho-tro">
         <h2>Hỗ trợ giao dịch</h2>
-        <p>Thử tình huống mô phỏng với Rái cá Vững Tâm để biết cách gửi và theo dõi yêu cầu tra soát.</p>
+        <p>Thử tình huống mô phỏng với Mixe để biết cách gửi và theo dõi yêu cầu tra soát.</p>
         <button class="official-access" type="button" data-chat-open data-topic="simulate">Thử tra soát mô phỏng <span aria-hidden="true">↗</span></button>
       </article>
     </section>
   </main>
   <footer class="home-footer">
     <div class="home-wrap footer-inner">
-      <p><strong>Vững Tâm</strong></p>
+      <p><strong>Mixe</strong></p>
       <div class="footer-actions">
         <button id="show-sources" type="button">Nguồn tra cứu</button>
         <a href="https://eximbank.com.vn/" target="_blank" rel="noopener noreferrer">Trang Eximbank chính thức <span aria-hidden="true">↗</span></a>
@@ -170,14 +173,14 @@
   </footer>
 
   <button class="chat-launcher" id="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-widget" aria-haspopup="dialog">
-    <span class="chat-launcher-avatar" aria-hidden="true"><img src="./assets/vung-tam-mascot.webp" alt="" width="44" height="44"></span>
-    <span>Rái cá Vững Tâm</span>
+    <span class="chat-launcher-avatar" aria-hidden="true"><img src="./assets/mixe-mascot.jpg" alt="" width="44" height="44"></span>
+    <span>Mixe</span>
   </button>
   <section class="chat" id="chat-widget" role="dialog" aria-labelledby="chat-title" hidden>
     <div class="chat-head">
       <div class="bot-ident">
-        <span class="avatar" aria-hidden="true"><img src="./assets/vung-tam-mascot.webp" width="36" height="36" alt=""></span>
-        <h2 id="chat-title">Rái cá Vững Tâm</h2>
+        <span class="avatar" aria-hidden="true"><img src="./assets/mixe-mascot.jpg" width="36" height="36" alt=""></span>
+        <h2 id="chat-title">Mixe</h2>
       </div>
       <div class="chat-actions">
         <button type="button" class="outline" id="reset">Làm lại</button>
@@ -191,7 +194,7 @@
         <input id="question" name="question" placeholder="Ví dụ: Mở thẻ tín dụng cần giấy tờ gì?" aria-describedby="chat-note" autocomplete="off" maxlength="500" required>
         <button class="send" type="submit">Gửi</button>
       </form>
-      <p class="note" id="chat-note">Rái cá có thể mắc sai lầm. Vui lòng kiểm tra lại các thông tin quan trọng. Tuyệt đối không cung cấp OTP hay mật khẩu.</p>
+      <p class="note" id="chat-note">Mixe có thể mắc sai lầm. Vui lòng kiểm tra lại các thông tin quan trọng. Tuyệt đối không cung cấp OTP hay mật khẩu.</p>
     </div>
   </section>
   <dialog id="source-dialog" aria-labelledby="source-title">
@@ -199,9 +202,9 @@
     <ul id="source-list"></ul>
     <form method="dialog"><button class="outline" type="submit">Đóng</button></form>
   </dialog>
-  <script src="./eximbank-knowledge.js" defer></script>
+  <script src="./eximbank-knowledge.js?v=mixe" defer></script>
   <script src="./eximbank-search.js" defer></script>
-  <script src="./chat.js?v=backend" defer></script>
+  <script src="./chat.js?v=mixe" defer></script>
   <script src="./widget.js" defer></script>
 </body>
 </html>

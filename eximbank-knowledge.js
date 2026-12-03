@@ -303,7 +303,7 @@ const eximbankKnowledge = [
     topics: ["nhận diện", "identity", "brand", "thương hiệu", "logo", "màu sắc", "tên"],
     facts: [
       "Trang thương hiệu của Eximbank cung cấp tệp logo chính thức. Tài liệu logo quy định màu xanh chủ đạo RGB 0, 93, 152 (#005D98) và có phiên bản logo trắng.",
-      "Vững Tâm là tên của demo học phần độc lập. Khi giải thích nhận diện, dùng tên và nguồn chính thức của Eximbank."
+      "Mixe là tên của demo học phần độc lập. Khi giải thích nhận diện, dùng tên và nguồn chính thức của Eximbank."
     ]
   },
   {

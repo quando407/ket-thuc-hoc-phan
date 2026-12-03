@@ -59,8 +59,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.75);
-  transform-origin: 50% top;
+  transform: scale(1.5);
+  transform-origin: 50% 26%;
 }
 
 .chat-launcher span {
@@ -138,8 +138,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.7);
-  transform-origin: 50% top;
+  transform: scale(1.5);
+  transform-origin: 50% 26%;
 }
 
 .chat .outline,
